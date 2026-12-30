@@ -1682,6 +1682,7 @@
   }, { passive: false });
 
   canvas.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
     e.preventDefault();
     lastPointerDownAt = performance.now();

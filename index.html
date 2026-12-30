@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Ridge Runner — Helicopter Cave Game</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main class="shell">
@@ -31,69 +31,69 @@
           </svg>
         </button>
       </div>
-
-      <div class="overlay" id="menuOverlay">
-        <div class="card">
-          <span class="eyebrow">SEARCH &amp; RESCUE</span>
-          <h1 class="title">RIDGE RUNNER</h1>
-          <p class="subtitle">Hold <kbd>SPACE</kbd> or mouse button to climb.<br>Collect fuel drums &amp; supply beacons along the ridge.</p>
-          <div class="legend">
-            <span><i class="dot fuel"></i> Fuel Drum</span>
-            <span><i class="dot supply"></i> Supply Crate</span>
-            <span><i class="dot close"></i> Close Pass Bonus</span>
-          </div>
-          <button type="button" class="btn primary" id="startBtn">Play</button>
-        </div>
-      </div>
-
-      <div class="overlay" id="pauseOverlay" hidden>
-        <div class="card compact">
-          <span class="eyebrow">FLIGHT PAUSED</span>
-          <h2 class="heading">Paused</h2>
-          <p class="subtitle">Press <kbd>P</kbd> or <kbd>ESC</kbd> to continue.</p>
-          <div class="btn-row">
-            <button type="button" class="btn primary" id="resumeBtn">Resume</button>
-            <button type="button" class="btn secondary" id="restartFromPauseBtn">Restart</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="overlay" id="gameOverOverlay" hidden>
-        <div class="card">
-          <span class="eyebrow danger" id="crashEyebrow">TERRAIN IMPACT</span>
-          <h2 class="heading">Aircraft Down</h2>
-          <p class="best-pill" id="newBestBadge" hidden>New Distance Record</p>
-
-          <div class="stats">
-            <div class="stat">
-              <span class="stat-label">Distance</span>
-              <span class="stat-value" id="finalDistance">0 m</span>
-            </div>
-            <div class="stat">
-              <span class="stat-label">Best</span>
-              <span class="stat-value" id="finalBest">0 m</span>
-            </div>
-            <div class="stat">
-              <span class="stat-label">Supplies</span>
-              <span class="stat-value" id="finalSupplies">0</span>
-            </div>
-            <div class="stat">
-              <span class="stat-label">Near Misses</span>
-              <span class="stat-value" id="finalNearMisses">0</span>
-            </div>
-          </div>
-
-          <button type="button" class="btn primary" id="retryBtn">Fly Again</button>
-          <p class="hint">Press <kbd>SPACE</kbd> or <kbd>ENTER</kbd> to restart</p>
-        </div>
-      </div>
     </div>
 
     <p class="footer-note">
-      <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> / Hold Click to climb &middot; <kbd>P</kbd> Pause &middot; <kbd>M</kbd> Audio
+      Hold screen or <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> to climb &middot; <kbd>P</kbd> Pause &middot; <kbd>M</kbd> Audio
     </p>
   </main>
 
-  <script src="game.js"></script>
+  <div class="overlay" id="menuOverlay">
+    <div class="card">
+      <span class="eyebrow">SEARCH &amp; RESCUE</span>
+      <h1 class="title">RIDGE RUNNER</h1>
+      <p class="subtitle">Hold anywhere on screen or <kbd>SPACE</kbd> to climb.<br>Collect fuel drums &amp; supply beacons along the ridge.</p>
+      <div class="legend">
+        <span><i class="dot fuel"></i> Fuel Drum</span>
+        <span><i class="dot supply"></i> Supply Crate</span>
+        <span><i class="dot close"></i> Close Pass Bonus</span>
+      </div>
+      <button type="button" class="btn primary" id="startBtn">Play</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="pauseOverlay" hidden>
+    <div class="card compact">
+      <span class="eyebrow">FLIGHT PAUSED</span>
+      <h2 class="heading">Paused</h2>
+      <p class="subtitle">Press <kbd>P</kbd> or <kbd>ESC</kbd> to continue.</p>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="resumeBtn">Resume</button>
+        <button type="button" class="btn secondary" id="restartFromPauseBtn">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameOverOverlay" hidden>
+    <div class="card">
+      <span class="eyebrow danger" id="crashEyebrow">TERRAIN IMPACT</span>
+      <h2 class="heading">Aircraft Down</h2>
+      <p class="best-pill" id="newBestBadge" hidden>New Distance Record</p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Distance</span>
+          <span class="stat-value" id="finalDistance">0 m</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <span class="stat-value" id="finalBest">0 m</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Supplies</span>
+          <span class="stat-value" id="finalSupplies">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Near Misses</span>
+          <span class="stat-value" id="finalNearMisses">0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary" id="retryBtn">Fly Again</button>
+      <p class="hint">Tap Fly Again or press <kbd>SPACE</kbd></p>
+    </div>
+  </div>
+
+  <script src="game.js?v=2"></script>
 </body>
 </html>

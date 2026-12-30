@@ -17,7 +17,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html,
@@ -46,18 +50,21 @@ body {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 18px;
+  padding: 16px;
+  touch-action: none;
 }
 
 .game-frame {
   position: relative;
-  width: min(960px, 100%, calc((100dvh - 78px) * 12 / 7));
+  width: min(960px, 100%, calc((100dvh - 76px) * 12 / 7));
   aspect-ratio: 960 / 560;
   background: #222c33;
   border: 1px solid var(--frame-border);
   border-radius: 10px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   overflow: hidden;
+  touch-action: none;
+  transform: translateZ(0);
 }
 
 #gameCanvas {
@@ -67,16 +74,25 @@ body {
   cursor: pointer;
   outline: none;
   touch-action: none;
-  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
 
+#gameCanvas:active,
+#gameCanvas:focus {
+  outline: none;
+  background: transparent;
+}
+
 .top-controls {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 5;
   display: flex;
   gap: 6px;
@@ -90,7 +106,7 @@ body {
   height: 34px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 7px;
-  background: rgba(27, 36, 43, 0.78);
+  background: rgba(27, 36, 43, 0.8);
   color: #eef2f5;
   cursor: pointer;
   transition: background-color 0.14s ease, border-color 0.14s ease;
@@ -106,39 +122,32 @@ body {
   outline-offset: 2px;
 }
 
-.icon-btn[hidden] {
-  display: none;
-}
-
 .overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 4;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(16, 22, 27, 0.42);
-  padding: 16px;
+  background: rgba(16, 22, 27, 0.56);
+  padding: 20px 16px;
   overflow-y: auto;
 }
 
-.overlay[hidden] {
-  display: none;
-}
-
 .card {
-  width: min(372px, 100%);
-  padding: 26px 28px 24px;
+  width: min(376px, 100%);
+  padding: 26px 26px 24px;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid rgba(27, 36, 43, 0.12);
   border-radius: 10px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
   text-align: center;
+  margin: auto;
 }
 
 .card.compact {
-  width: min(310px, 100%);
+  width: min(312px, 100%);
 }
 
 .eyebrow {
@@ -156,7 +165,7 @@ body {
 
 .title {
   margin: 0 0 10px;
-  font-size: clamp(1.75rem, 4vw, 2.2rem);
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--ink);
@@ -165,7 +174,7 @@ body {
 
 .heading {
   margin: 0 0 8px;
-  font-size: clamp(1.4rem, 3.4vw, 1.75rem);
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem);
   font-weight: 800;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -241,7 +250,7 @@ body {
 }
 
 .stat {
-  padding: 10px 10px;
+  padding: 10px;
   background: var(--surface-muted);
   border-radius: 7px;
 }
@@ -352,19 +361,6 @@ kbd {
     gap: 8px;
   }
 
-  .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    padding: 20px 16px;
-  }
-
-  .card {
-    width: min(360px, 100%);
-    padding: 22px 18px 20px;
-    margin: auto;
-  }
-
   .top-controls {
     top: 8px;
     right: 8px;
@@ -374,6 +370,10 @@ kbd {
   .icon-btn {
     width: 30px;
     height: 30px;
+  }
+
+  .card {
+    padding: 20px 18px;
   }
 
   .footer-note {
@@ -392,16 +392,12 @@ kbd {
   }
 
   .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
     padding: 10px 16px;
   }
 
   .card {
     width: min(400px, 100%);
     padding: 14px 20px;
-    margin: auto;
   }
 
   .eyebrow {
@@ -409,12 +405,12 @@ kbd {
   }
 
   .title {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     margin-bottom: 6px;
   }
 
   .heading {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     margin-bottom: 6px;
   }
 
