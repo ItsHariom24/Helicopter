@@ -100,8 +100,12 @@
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(WORLD_W * dpr);
-    canvas.height = Math.round(WORLD_H * dpr);
+    const w = Math.round(WORLD_W * dpr);
+    const h = Math.round(WORLD_H * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resizeCanvas();
@@ -1668,6 +1672,14 @@
       handleRelease();
     }
   });
+
+  canvas.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener("touchend", (e) => {
+    e.preventDefault();
+  }, { passive: false });
 
   canvas.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
